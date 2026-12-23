@@ -35,7 +35,13 @@ window.PROJECTS = [
       "Physics tuning",
       "Workflow planned in Miro"
     ],
-    specs: { Type: "School project", Status: "Prototype", Time: "60 h", Role: "Solo", Engine: "Unity", Platform: "Browser" },
+    recap: {
+      did: ["Designed, programmed and tuned the game solo in Unity, in about 60 hours", "Ran six rounds of playtests with players and teachers", "Changed the aiming, physics and hit feedback after each round"],
+      results: ["A playable browser build and a trailer on itch.io", "Six documented rounds of feedback, decisions and changes"],
+      learned: ["Visual and audio feedback add far more to game feel than I expected", "Early prototypes need live playtests where I can ask follow-up questions; forms work better close to release", "Small iterations with one change each are easier to test and explain"]
+    },
+    team: 1,
+    specs: { Type: "School project", Status: "Prototype", Time: "60 h", Engine: "Unity", Platform: "Browser" },
     tools: ["Unity", "Miro", "Procreate", "GitHub"],
     links: [
       { label: "Play on itch.io", url: "https://glassir.itch.io/juggle-shots" },
@@ -119,6 +125,45 @@ window.PROJECTS = [
     hue: 8
   },
   {
+    id: "shapethefuture",
+    featured: true,
+    category: "design",
+    title: "Shape the Future",
+    tagline: "Climate-proof your street",
+    disciplines: ["Programming", "Gameplay systems", "Audio", "Trailer"],
+    summary: "A cozy team game about redesigning a town's streets with trees, plants and water, so it can handle heat, floods and drought.",
+    body: [
+      "Shape the Future is a 3D game we made as a team of six, for a real client our school brought in. You redesign the streets of Stekene, a real town in Belgium: paint grass, water and paving, and place trees, flower beds and benches. Every choice changes the town's Climate Adaptation Score for heat, flooding and drought, and residents ask you for changes along the way.",
+      "I worked on the team as a developer. I built the camera system and the quest system, took care of the game's sound, and worked on general development and bug fixing. When the game was finished, I made its trailer."
+    ],
+    focus: ["Camera system", "Quest system", "Sound", "Bug fixing", "Trailer editing"],
+    recap: {
+      did: ["Built the camera system", "Built the quest system behind the residents' tasks", "Added and managed the game's sound", "General development and bug fixing", "Edited the final trailer in Shotcut"],
+      results: ["Met the client's two main goals: residents recognise their street at first glance, and the climate measures are visible in the game, showing how they help the environment", "Delivered a feature that was thought too hard for the short production time: the score connects to the client's DISCO website and updates in real time", "What I'd improve with more time: smoother moving and rotating of placed objects"],
+      learned: ["Using Perforce for version control, and solving the problems that come up when it's combined with Unity", "Creating and tracking tasks in an agile workflow with HackNPlan. Logging my own tasks correctly was one of my biggest challenges", "Communicating well within a team"]
+    },
+    team: 6,
+    role: "Developer / programmer",
+    specs: { Type: "School project for a real client", Time: "8 weeks of work, September–December 2026", Phases: "Prototype 2 weeks, production 4 weeks, polish 2 weeks", Engine: "Unity" },
+    tools: ["Unity", "Perforce", "HackNPlan", "Shotcut"],
+    video: "assets/shapethefuture-trailer.mp4",
+    videoPoster: "assets/shapethefuture-trailer.jpg",
+    videoLabel: "Trailer",
+    image: "assets/shapethefuture.jpg",
+    gallery: [
+      { src: "assets/shapethefuture-1.webp", label: "The redesigned town square" },
+      { src: "assets/shapethefuture-2.webp", label: "A finished green street" },
+      { src: "assets/shapethefuture-3.webp", label: "Building menu with info cards" },
+      { src: "assets/shapethefuture-4.webp", label: "Residents' tasks" },
+      { src: "assets/shapethefuture-5.webp", label: "Climate Adaptation Score" },
+      { src: "assets/shapethefuture-6.webp", label: "Editing placed objects" },
+      { src: "assets/shapethefuture-7.webp", label: "Expert design mode" },
+      { src: "assets/shapethefuture-8.webp", label: "A resident" },
+      { src: "assets/shapethefuture-9.webp", label: "Permeable paving" },
+      { src: "assets/shapethefuture-10.webp", label: "The town before" }
+    ]
+  },
+  {
     id: "cavern",
     featured: true,
     category: "design",
@@ -133,7 +178,13 @@ window.PROJECTS = [
       "It has around three levels and takes between 10 minutes and an hour, depending on the player's skill. Players left detailed feedback on itch.io about the difficulty curve, ladders and spikes, which I'm using to plan the next version."
     ],
     focus: ["Level layout and pacing", "Teaching through level design", "Difficulty curve", "Iterating on player feedback"],
-    specs: { Type: "Personal project", Status: "In development", Time: "3–4 months", Role: "Solo", Engine: "Godot 3.2", Playtime: "10–60 min", Platform: "Browser" },
+    recap: {
+      did: ["Designed every level around a small set of mechanics", "Built the game solo in Godot 3.2 over 3–4 months", "Released it on itch.io and collected player feedback"],
+      results: ["My first finished game: three levels and 10 to 60 minutes of play", "Detailed feedback from players on the difficulty curve, ladders and spikes"],
+      learned: ["Level design alone can create very different experiences from only a few mechanics", "Player feedback shows where a difficulty curve needs smoothing better than my own testing does"]
+    },
+    team: 1,
+    specs: { Type: "Personal project", Status: "In development", Time: "3–4 months", Engine: "Godot 3.2", Playtime: "10–60 min", Platform: "Browser" },
     tools: ["Godot 3.2"],
     links: [
       { label: "Play on itch.io", url: "https://glassir.itch.io/cavern-alpha" },
@@ -167,7 +218,13 @@ window.PROJECTS = [
       "Not made by me: the sky comes from the free Fantasy Skybox asset pack, and the trees were made with the Mtree add-on for Unity."
     ],
     focus: ["Snow shaders in Shader Graph", "Scene optimisation (batching, Profiler)", "Modular asset kit", "Composition and night lighting"],
-    specs: { Type: "School project (exam)", Course: "Game Art 3, DAE", Time: "60 h", Engine: "Unity 6.3 HDRP", Role: "Solo" },
+    recap: {
+      did: ["Modelled the buildings and props as a modular kit", "Made the snow and other shaders in Shader Graph", "Optimised the scene with batching and the Unity Profiler"],
+      results: ["A finished night scene in Unity 6.3 HDRP, with a render, a process video and a tech demo"],
+      learned: ["How to find and reduce the performance cost of a scene full of foliage"]
+    },
+    team: 1,
+    specs: { Type: "School project (exam)", Course: "Game Art 3, DAE", Time: "60 h", Engine: "Unity 6.3 HDRP" },
     tools: ["Unity 6.3 HDRP", "Shader Graph", "Unity Profiler", "Mtree"],
     video: "assets/observatory.mp4",
     videoLabel: "Render",
@@ -229,11 +286,17 @@ window.PROJECTS = [
     summary:
       "A full game-asset pipeline: high-to-low poly bake, PBR textures, rig and animation, tested in Unity.",
     body: [
-      "The goal was to produce a game-ready asset with PBR textures. Modeling, rigging and animation were done in Blender, texturing in Substance Painter, and everything was exported and tested with custom shaders in Unity.",
-      "The main things I learned were baking a high-poly model onto a low-poly one, making correct PBR textures, and setting up a game asset pipeline from start to finish."
+      "The goal was to take one asset through the whole game pipeline: from a high-poly model to a rigged, textured kart running in Unity.",
+     
     ],
     focus: ["High to low poly baking", "PBR texturing", "Rigging and animation", "Unity import pipeline"],
-    specs: { Type: "School project", Year: "DAE year 2", Date: "January 2026", Role: "Solo" },
+    recap: {
+      did: ["Modelled, rigged and animated the kart in Blender", "Textured it in Substance Painter", "Exported it and tested it in Unity with custom shaders"],
+      results: ["A game-ready, rigged kart you can rotate on Sketchfab"],
+      learned: ["Baking a high-poly model onto a low-poly one", "Making correct PBR textures", "Setting up a game asset pipeline from start to finish"]
+    },
+    team: 1,
+    specs: { Type: "School project", Year: "DAE year 2", Date: "January 2026" },
     tools: ["Blender", "Substance Painter", "Unity"],
     links: [
       {
@@ -256,9 +319,15 @@ window.PROJECTS = [
     disciplines: ["3D modeling", "PBR", "IK rigging"],
     summary: "A stylized robot helper, baked, textured and animated with inverse kinematics.",
     body: [
-      "End assignment for Game Art 2. During this assignment I learned about PBR materials, baking a high-poly model onto a low-poly one, and rigging and animating with inverse kinematics."
+      "My end assignment for the Game Art 2 course: a stylized robot helper, from high-poly model to an animated, game-ready character."
     ],
     focus: ["PBR texturing", "High-to-low poly baking", "IK rigging and animation", "Real-time setup in Unity"],
+    recap: {
+      did: ["Modelled the robot and baked the high-poly details onto a low-poly model", "Textured it with PBR materials", "Rigged and animated it with inverse kinematics"],
+      results: ["A game-ready animated character you can rotate on Sketchfab"],
+      learned: ["PBR materials and baking", "Rigging and animating with inverse kinematics"]
+    },
+    team: 1,
     specs: { Type: "School project", Year: "DAE year 2", Date: "December 2025" },
     tools: ["Blender", "Substance Painter", "Unity"],
     links: [
@@ -290,7 +359,8 @@ window.PROJECTS = [
     body: [
       "A simple, stylized low-poly scene made entirely in Blender. It taught me the basics of stylization in 3D art."
     ],
-    specs: { Type: "School project", Date: "March 2025", Role: "Solo" },
+    team: 1,
+    specs: { Type: "School project", Date: "March 2025" },
     tools: ["Blender"],
     links: [
       {
@@ -313,6 +383,7 @@ window.PROJECTS = [
       "A 3D diorama of a small farm on the hills, made as my end assignment for the course 3D1.",
       "The scene packs a red farmhouse with a porch, a metal silo, a chicken coop, a cart, fences and a stream onto one rocky island, framed by trees so it reads well from every side."
     ],
+    team: 1,
     specs: { Type: "School project", Year: "DAE year 1", Date: "August 2024" },
     tools: ["Blender", "Photoshop"],
     links: [
@@ -337,6 +408,7 @@ window.PROJECTS = [
   { id: "pixelfighter", hidden: true, category: "design", title: "Pixel Fighter", tagline: "", hue: 0 },
   {
     id: "snake",
+    featured: true,
     category: "design",
     title: "Snackrifice",
     tagline: "Snake, but you dash",
@@ -348,7 +420,12 @@ window.PROJECTS = [
       "I made this for my game design class, so I documented the whole design in a game design document: design pillars, systems, the core loop and the screen flow. Even the feedback was designed with a goal: to reward players for using the dash."
     ],
     focus: ["Core mechanic: aim and dash", "Rewarding feedback for dashing", "Difficulty that ramps with your score", "Writing a full design document"],
-    specs: { Type: "School project", Status: "In progress", Time: "1 semester", Role: "Solo", Engine: "Unity", Platform: "PC" },
+    recap: {
+      did: ["Wrote a full game design document before building: pillars, systems, core loop and screen flow", "Designed the two-state movement: steer with the mouse, click to dash", "Designed the feedback to reward players for dashing"],
+      results: ["A complete game design document (linked below)", "A playable build in Unity, shown in the trailer"]
+    },
+    team: 1,
+    specs: { Type: "School project", Status: "In progress", Time: "1 semester", Engine: "Unity", Platform: "PC" },
     tools: ["Unity", "Miro"],
     video: "assets/snake-trailer.mp4",
     videoLabel: "Gameplay trailer",
@@ -381,7 +458,7 @@ window.PROFILE = {
   role: "Generalist game designer",
   school: "Independent Game Production at DAE, Belgium",
   email: "BarMoreno.Work@gmail.com",
-  cv: "https://drive.google.com/file/d/17OH0tIP8kGEW408rLBfgUvzMPRKavyE4/view?usp=sharing",
+  cv: "https://drive.google.com/file/d/1j8IBkPSkU79eTCHGnuBiODN91CwVfoow/view?usp=sharing",
   photo: "assets/portrait.jpg",
   /* Looping reel in the top section. Until assets/reel.mp4 exists, the juggling toy shows instead. */
   reel: "assets/reel.mp4",

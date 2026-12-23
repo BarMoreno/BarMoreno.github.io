@@ -21,17 +21,27 @@
     return `<div class="cover ${extra}" style="--h:${p.hue ?? 200}"><span class="fallback">${esc(p.title)}</span>${img}${badge}</div>`;
   }
 
-  /* ---------- Featured ---------- */
-  $("#featured").innerHTML = P.filter(p => p.featured).map(p => `
+  /* ---------- Solo or team tag ---------- */
+  // In projects.js: team: 1 for a solo project, or team: 5 for a team of five (add role: "..." for your part).
+  const teamText = p => !p.team ? "" : p.team === 1 ? "Solo project" : `Team of ${p.team}`;
+  const teamTag = p => p.team ? `<span class="team-tag ${p.team === 1 ? "solo" : "group"}"><svg viewBox="0 0 24 24" aria-hidden="true">${p.team === 1
+    ? '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'
+    : '<circle cx="8" cy="8" r="3.4"/><circle cx="16.5" cy="9" r="2.8"/><path d="M1.5 21c0-3.9 2.9-6.3 6.5-6.3s6.5 2.4 6.5 6.3M14.5 14.6c3.6-.6 7.5 1.3 7.5 5.6"/>'}</svg>${teamText(p)}</span>` : "";
+
+  /* ---------- Featured: game design first, then 3D art ---------- */
+  const tileHTML = p => `
     <a class="tile" href="#${p.id}" data-open="${p.id}">
       ${cover(p)}
       <div class="tile-body">
         <div class="tile-top"><h3>${esc(p.title)}</h3><span class="label">${esc(p.tagline)}</span></div>
+        ${teamTag(p)}
         <p class="summary">${esc(p.summary)}</p>
         <ul class="chips">${(p.disciplines || []).map(d => `<li>${esc(d)}</li>`).join("")}</ul>
         ${p.focus ? `<ul class="focus">${p.focus.slice(0, 4).map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
       </div>
-    </a>`).join("");
+    </a>`;
+  $("#featured-design").innerHTML = P.filter(p => p.featured && p.category === "design").map(tileHTML).join("");
+  $("#featured-art").innerHTML = P.filter(p => p.featured && p.category === "art").map(tileHTML).join("");
 
   /* ---------- Archive ---------- */
   function renderArchive(filter) {
@@ -42,6 +52,7 @@
         <div class="tile-body">
           <h3>${esc(p.title)}</h3>
           <span class="label">${esc(p.tagline)}</span>
+          ${teamTag(p)}
         </div>
       </a>`).join("") : `<p class="label">More projects coming soon.</p>`;
   }
@@ -106,7 +117,7 @@
   function mediaItems(p) {
     const items = [];
     if (p.youtube) items.push({ type: "yt", label: "Trailer" });
-    else if (p.video) items.push({ type: "video", label: p.videoLabel || "Video", src: p.video, poster: p.image });
+    else if (p.video) items.push({ type: "video", label: p.videoLabel || "Video", src: p.video, poster: p.videoPoster || p.image });
     (p.videos || []).forEach(v => items.push({ type: "video", label: v.label || "Video", src: v.src, poster: v.poster, chapters: v.chapters }));
     if (p.sketchfab) items.push({ type: "3d", label: "3D model" });
     (p.gallery || []).forEach((g, i) => items.push({ type: "img", label: g.label || "Screenshot " + (i + 1), tag: g.label, src: g.src, online: g.online }));
@@ -150,7 +161,7 @@
       <li class="${s.image || s.video ? "" : "no-img"}">${s.video
         ? `<a href="${esc(s.video)}" target="_blank" rel="noopener" aria-label="Open the clip for ${esc(s.title)}"><video src="${esc(s.video)}"${s.poster ? ` poster="${esc(s.poster)}"` : ""} muted loop playsinline preload="none" data-autoplay></video></a>`
         : s.image ? `<a href="${esc(s.image)}" target="_blank" rel="noopener">${imgTag(s.image, "", s.title)}</a>` : ""}<div><h4>${esc(s.title)}</h4>${(Array.isArray(s.text) ? s.text : [s.text]).filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("")}${s.list ? `<ul class="process-list">${s.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${s.link ? `<a class="process-link" href="${esc(s.link.url)}" target="_blank" rel="noopener">${esc(s.link.label)} ↗</a>` : ""}</div></li>`).join("");
-    return `<section class="process">
+    return `<section class="process" id="dlg-process">
       <h3 class="label">Design process</h3>
       ${pr.intro ? `<p>${esc(pr.intro)}</p>` : ""}
       ${steps ? `<ol class="process-steps">${steps}</ol>` : ""}
@@ -164,7 +175,8 @@
     const p = P.find(x => x.id === id);
     if (!p) return;
     const items = mediaItems(p);
-    const specs = Object.entries(p.specs || {}).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+    const sheet = Object.assign({}, p.team ? { Team: p.team === 1 ? "Solo" : `${p.team} people` } : {}, p.team > 1 && p.role ? { "My role": p.role } : {}, p.specs || {});
+    const specs = Object.entries(sheet).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
     $("#dlg-content").innerHTML = `
       <div class="dlg-media" id="dlg-media">${stage(p, items[0])}</div>
       <div class="chapters" id="dlg-chapters" hidden></div>
@@ -173,7 +185,16 @@
         <div>
           <p class="label">${esc((p.disciplines || []).join(" / "))}</p>
           <h2 id="dlg-title">${esc(p.title)}</h2>
+          ${p.team ? `<div style="margin:8px 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px">${teamTag(p)}${p.team > 1 && p.role ? `<span class="label">My role: ${esc(p.role)}</span>` : ""}</div>` : ""}
+          ${p.process || p.code ? `<div class="process-actions" style="margin:12px 0 16px">
+            ${p.process?.miro ? `<a class="btn primary" href="${esc(p.process.miro)}" target="_blank" rel="noopener">See my process on Miro ↗</a>` : ""}
+            ${p.process ? `<button type="button" class="btn" id="jump-process">Design process ↓</button>` : ""}
+            ${p.code ? `<a class="btn" href="${esc(p.code)}" target="_blank" rel="noopener">See the code ↗</a>` : ""}
+          </div>` : ""}
           <div class="prose">${(p.body || [p.summary]).map(t => `<p>${esc(t)}</p>`).join("")}</div>
+          ${p.recap ? `<div class="recap">${[["did", "What I did"], ["results", "Results"], ["learned", "What I learned"]]
+            .filter(([k]) => p.recap[k]?.length)
+            .map(([k, h]) => `<div class="recap-block recap-${k}"><h3 class="label">${h}</h3><ul>${p.recap[k].map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>` : ""}
         </div>
         <aside class="spec">
           <h3>Project sheet</h3>
@@ -184,6 +205,7 @@
         </aside>
         ${processBlock(p)}
       </div>`;
+    $("#jump-process")?.addEventListener("click", () => $("#dlg-process")?.scrollIntoView({ behavior: "smooth", block: "start" }));
     const box = $("#dlg-media");
     const chapBar = $("#dlg-chapters");
     const fmt = t => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
